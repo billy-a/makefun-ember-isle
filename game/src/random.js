@@ -1,5 +1,5 @@
-// A small seeded random source: the same seed grows the same island, so a
-// screenshot scene can be replayed exactly.
+// Seeded RNG (mulberry32). One seed grows one island: the same ?seed=N
+// replays the same layout, the same clouds, the same fireflies.
 export function createRandom(seed) {
   let a = seed >>> 0;
   if (a === 0) a = 0x9e3779b9;
@@ -12,17 +12,9 @@ export function createRandom(seed) {
   };
   return {
     next,
-    range(min, max) {
-      return min + next() * (max - min);
-    },
-    int(min, max) {
-      return Math.floor(min + next() * (max - min + 1));
-    },
-    pick(list) {
-      return list[Math.floor(next() * list.length)];
-    },
-    angle() {
-      return next() * Math.PI * 2;
-    },
+    range(min, max) { return min + next() * (max - min); },
+    int(min, max) { return Math.floor(min + next() * (max - min + 1)); },
+    pick(list) { return list[Math.floor(next() * list.length)]; },
+    angle() { return next() * Math.PI * 2; },
   };
 }
